@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package identity;
+
+service IdentiteService {
+  rpc VerifierIdentite (VerificationRequest) returns (VerificationResponse);
+}
+
+message VerificationRequest {
+  string nin = 1;
+}
+
+message VerificationResponse {
+  bool est_valide = 1;
+  string nom_complet = 2;
+  string message = 3;
+}

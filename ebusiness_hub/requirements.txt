@@ -1,0 +1,7 @@
+django>=5.2
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-cors-headers>=4.3
+grpcio>=1.64
+grpcio-tools>=1.64
+gunicorn>=22.0

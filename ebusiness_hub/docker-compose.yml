@@ -1,0 +1,43 @@
+version: '3.9'
+
+services:
+
+  grpc-identity:
+    build:
+      context: ./identity_service
+      dockerfile: Dockerfile
+    container_name: identity-service
+    ports:
+      - "50051:50051"
+    networks:
+      - nationconnect
+
+  django:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: commerce-service
+    ports:
+      - "8000:8000"
+    environment:
+      - GRPC_HOST=identity-service:50051
+    depends_on:
+      - grpc-identity
+    networks:
+      - nationconnect
+
+  react:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: react-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - django
+    networks:
+      - nationconnect
+
+networks:
+  nationconnect:
+    driver: bridge
